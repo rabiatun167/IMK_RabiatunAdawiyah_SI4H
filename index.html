@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WiyaBag – Tas Wanita Kekinian</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ========== ANNOUNCEMENT BAR ========== -->
+<div class="announcement-bar">
+  <marquee behavior="scroll" direction="left" scrollamount="4">
+    🎁 Gratis ongkir min. belanja Rp150.000 &nbsp;|&nbsp; 💳 Cicilan 0% tersedia &nbsp;|&nbsp; ✨ Koleksi New Arrival sudah tersedia! &nbsp;|&nbsp; 🌸 Promo Spesial: Diskon 20% untuk member baru &nbsp;|&nbsp;
+  </marquee>
+</div>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar navbar-expand-lg sticky-top wb-navbar">
+  <div class="container">
+    <!-- Logo -->
+    <a class="navbar-brand wb-brand" href="#beranda">
+      <div class="brand-logo">
+        <span class="brand-icon"><i class="bi bi-bag-heart"></i></span>
+        <div class="brand-text">
+          <span class="brand-name">WiyaBag</span>
+          <span class="brand-tagline">Tas Wanita Kekinian</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#wbNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse" id="wbNav">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link active" href="#beranda">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kategori">Kategori</a></li>
+        <li class="nav-item"><a class="nav-link" href="#newin">New In</a></li>
+        <li class="nav-item"><a class="nav-link" href="#promo">Promo</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tentang">Tentang Kami</a></li>
+      </ul>
+
+      <!-- Icons -->
+      <div class="wb-nav-icons d-flex align-items-center gap-3">
+        <!-- Search -->
+        <button class="icon-btn" onclick="toggleSearch()" title="Cari produk"><i class="bi bi-search"></i></button>
+        <!-- Account -->
+        <button class="icon-btn" data-bs-toggle="modal" data-bs-target="#loginModal" title="Akun saya"><i class="bi bi-person"></i></button>
+        <!-- Cart -->
+        <button class="icon-btn cart-btn position-relative" onclick="toggleCart()" title="Keranjang belanja">
+          <i class="bi bi-bag"></i>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Bar (hidden by default) -->
+  <div class="wb-searchbar" id="searchBar">
+    <div class="container">
+      <div class="search-inner">
+        <i class="bi bi-search search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Cari tas impianmu..." oninput="searchProducts(this.value)" />
+        <button onclick="toggleSearch()"><i class="bi bi-x-lg"></i></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO SECTION ========== -->
+<section class="wb-hero" id="beranda">
+  <div class="hero-slider" id="heroSlider">
+    <!-- Slide 1 -->
+    <div class="hero-slide active">
+      <div class="container h-100">
+        <div class="row h-100 align-items-center">
+          <div class="col-lg-5 order-lg-2">
+            <div class="hero-img-wrap">
+              <div class="hero-img-placeholder">
+                <i class="bi bi-bag-heart-fill"></i>
+                <span>Koleksi Terbaru</span>
+              </div>
+              <div class="hero-badge">New Arrival</div>
+            </div>
+          </div>
+          <div class="col-lg-7 order-lg-1">
+            <div class="hero-content">
+              <span class="hero-label">🌸 Koleksi 2026</span>
+              <h1 class="hero-title">Tampil Percaya Diri,<br /><em>Setiap Saat</em></h1>
+              <p class="hero-desc">Temukan koleksi tas wanita kekinian untuk setiap momen spesialmu. Kualitas premium, harga terjangkau.</p>
+              <div class="hero-actions">
+                <a href="#shop" class="btn wb-btn-primary">Belanja Sekarang <i class="bi bi-arrow-right ms-2"></i></a>
+                <a href="#newin" class="btn wb-btn-outline ms-3">New Arrivals</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="hero-slide">
+      <div class="container h-100">
+        <div class="row h-100 align-items-center">
+          <div class="col-lg-5 order-lg-2">
+            <div class="hero-img-wrap">
+              <div class="hero-img-placeholder alt">
+                <i class="bi bi-stars"></i>
+                <span>Best Seller</span>
+              </div>
+              <div class="hero-badge promo">Sale 20%</div>
+            </div>
+          </div>
+          <div class="col-lg-7 order-lg-1">
+            <div class="hero-content">
+              <span class="hero-label">🔥 Promo Spesial</span>
+              <h1 class="hero-title">Diskon Hingga<br /><em>20% Off</em></h1>
+              <p class="hero-desc">Nikmati penawaran spesial untuk koleksi Best Seller pilihan. Terbatas untuk member setia WiyaBag!</p>
+              <div class="hero-actions">
+                <a href="#promo" class="btn wb-btn-primary">Lihat Promo <i class="bi bi-tag ms-2"></i></a>
+                <a href="#shop" class="btn wb-btn-outline ms-3">Shop All</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="hero-slide">
+      <div class="container h-100">
+        <div class="row h-100 align-items-center">
+          <div class="col-lg-5 order-lg-2">
+            <div class="hero-img-wrap">
+              <div class="hero-img-placeholder alt2">
+                <i class="bi bi-handbag-fill"></i>
+                <span>Premium Quality</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7 order-lg-1">
+            <div class="hero-content">
+              <span class="hero-label">✨ Premium Collection</span>
+              <h1 class="hero-title">Gaya yang Tak<br /><em>Lekang Waktu</em></h1>
+              <p class="hero-desc">Koleksi Handbag Classic kami hadir dengan bahan berkualitas tinggi dan desain timeless yang selalu relevan.</p>
+              <div class="hero-actions">
+                <a href="#kategori" class="btn wb-btn-primary">Explore Koleksi <i class="bi bi-compass ms-2"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Slider Dots -->
+  <div class="hero-dots">
+    <button class="hero-dot active" onclick="goToSlide(0)"></button>
+    <button class="hero-dot" onclick="goToSlide(1)"></button>
+    <button class="hero-dot" onclick="goToSlide(2)"></button>
+  </div>
+  <button class="hero-arrow prev" onclick="prevSlide()"><i class="bi bi-chevron-left"></i></button>
+  <button class="hero-arrow next" onclick="nextSlide()"><i class="bi bi-chevron-right"></i></button>
+</section>
+
+<!-- ========== TRUST BADGES ========== -->
+<section class="wb-trust">
+  <div class="container">
+    <div class="row g-0">
+      <div class="col-6 col-md-3">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="bi bi-truck"></i></div>
+          <div class="trust-text">
+            <strong>Gratis Ongkir</strong>
+            <span>Min. belanja Rp150.000</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="bi bi-patch-check"></i></div>
+          <div class="trust-text">
+            <strong>100% Original</strong>
+            <span>Garansi produk asli</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="bi bi-arrow-repeat"></i></div>
+          <div class="trust-text">
+            <strong>14 Hari Retur</strong>
+            <span>Mudah & tanpa ribet</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="bi bi-headset"></i></div>
+          <div class="trust-text">
+            <strong>CS Responsif</strong>
+            <span>Siap bantu kapan saja</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== KOLEKSI TERBARU ========== -->
+<section class="wb-section" id="shop">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Produk Unggulan</span>
+        <h2 class="section-title">Koleksi Terbaru</h2>
+      </div>
+      <a href="#shop" class="btn wb-btn-outline btn-sm">Lihat Semua <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+
+    <!-- Search Result Info -->
+    <div id="searchInfo" class="search-info d-none">
+      <span id="searchInfoText"></span>
+      <button class="btn btn-sm clear-search" onclick="clearSearch()">Hapus pencarian <i class="bi bi-x"></i></button>
+    </div>
+
+    <div class="row g-4" id="productGrid">
+      <!-- Product 1 -->
+      <div class="col-6 col-md-4 col-lg-3 product-item" data-name="Mini Shoulder Bag" data-category="Shoulder Bag" data-price="199000" data-tag="new">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <div class="product-img">
+              <img src="Mini Shoulder Bag.png" alt="Mini Shoulder Bag" class="img-fluid">
+            </div>            
+            <span class="product-badge new">New</span>
+            <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Simpan ke wishlist"><i class="bi bi-heart"></i></button>
+            <div class="product-overlay">
+              <button class="btn wb-btn-primary btn-sm" onclick="quickView('Mini Shoulder Bag','199000','Shoulder Bag','New','Mini Shoulder Bag.png','Soft Pink')">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-cat">Shoulder Bag</p>
+            <h5 class="product-name">Mini Shoulder Bag</h5>
+            <div class="product-price">Rp199.000</div>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span>(42)</span>
+            </div>
+            <button class="btn wb-btn-cart w-100 mt-2" onclick="addToCart('Mini Shoulder Bag', 199000)">
+              <i class="bi bi-bag-plus me-2"></i>Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 2 -->
+      <div class="col-6 col-md-4 col-lg-3 product-item" data-name="Chain Sling Bag" data-category="Sling Bag" data-price="229000" data-tag="bestseller">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <div class="product-img">
+              <img src="Chain Sling Bag.png" alt="Mini Shoulder Bag" class="img-fluid">
+            </div>             
+            <span class="product-badge best">Best Seller</span>
+            <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Simpan ke wishlist"><i class="bi bi-heart"></i></button>
+            <div class="product-overlay">
+              <button class="btn wb-btn-primary btn-sm" onclick="quickView('Chain Sling Bag','229000','Sling Bag','Best Seller','Chain Sling Bag.png','Mint Green')">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-cat">Sling Bag</p>
+            <h5 class="product-name">Chain Sling Bag</h5>
+            <div class="product-price">Rp229.000</div>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <span>(87)</span>
+            </div>
+            <button class="btn wb-btn-cart w-100 mt-2" onclick="addToCart('Chain Sling Bag', 229000)">
+              <i class="bi bi-bag-plus me-2"></i>Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 3 -->
+      <div class="col-6 col-md-4 col-lg-3 product-item" data-name="Canvas Tote Bag" data-category="Tote Bag" data-price="179000" data-tag="">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <div class="product-img">
+              <img src="Canvas Tote Bag.png" alt="Mini Shoulder Bag" class="img-fluid">
+            </div> 
+            <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Simpan ke wishlist"><i class="bi bi-heart"></i></button>
+            <div class="product-overlay">
+              <button class="btn wb-btn-primary btn-sm" onclick="quickView('Canvas Tote Bag','179000','Tote Bag','New','Canvas Tote Bag.png','Lilac / Soft Purple')">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-cat">Tote Bag</p>
+            <h5 class="product-name">Canvas Tote Bag</h5>
+            <div class="product-price">Rp179.000</div>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+              <span>(31)</span>
+            </div>
+            <button class="btn wb-btn-cart w-100 mt-2" onclick="addToCart('Canvas Tote Bag', 179000)">
+              <i class="bi bi-bag-plus me-2"></i>Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 4 -->
+      <div class="col-6 col-md-4 col-lg-3 product-item" data-name="Bucket Bag" data-category="Bucket Bag" data-price="209000" data-tag="">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <div class="product-img">
+              <img src="Bucket Bag.png" alt="Mini Shoulder Bag" class="img-fluid">
+            </div> 
+            <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Simpan ke wishlist"><i class="bi bi-heart"></i></button>
+            <div class="product-overlay">
+              <button class="btn wb-btn-primary btn-sm" onclick="quickView('Bucket Bag','209000','Bucket Bag','New','Bucket Bag.png','Light Blue')">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-cat">Bucket Bag</p>
+            <h5 class="product-name">Bucket Bag</h5>
+            <div class="product-price">Rp209.000</div>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span>(55)</span>
+            </div>
+            <button class="btn wb-btn-cart w-100 mt-2" onclick="addToCart('Bucket Bag', 209000)">
+              <i class="bi bi-bag-plus me-2"></i>Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 5 -->
+      <div class="col-6 col-md-4 col-lg-3 product-item" data-name="Handbag Classic" data-category="Handbag" data-price="249000" data-tag="">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <div class="product-img">
+              <img src="Handbag Classic.png" alt="Mini Shoulder Bag" class="img-fluid">
+            </div> 
+            <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Simpan ke wishlist"><i class="bi bi-heart"></i></button>
+            <div class="product-overlay">
+              <button class="btn wb-btn-primary btn-sm" onclick="quickView('Handbag Classic','249000','Handbag','New','Handbag Classic.png','Broken White')">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-cat">Handbag</p>
+            <h5 class="product-name">Handbag Classic</h5>
+            <div class="product-price">Rp249.000</div>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <span>(120)</span>
+            </div>
+            <button class="btn wb-btn-cart w-100 mt-2" onclick="addToCart('Handbag Classic', 249000)">
+              <i class="bi bi-bag-plus me-2"></i>Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 6 -->
+      <div class="col-6 col-md-4 col-lg-3 product-item" data-name="Mini Crossbody" data-category="Shoulder Bag" data-price="185000" data-tag="new">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <div class="product-img">
+              <img src="Mini Crossbody.png" alt="Mini Shoulder Bag" class="img-fluid">
+            </div> 
+            <span class="product-badge new">New</span>
+            <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Simpan ke wishlist"><i class="bi bi-heart"></i></button>
+            <div class="product-overlay">
+              <button class="btn wb-btn-primary btn-sm" onclick="quickView('Mini Crossbody','185000','Shoulder Bag','New','Mini Crossbody.png','Khaki / Mocca')">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-cat">Shoulder Bag</p>
+            <h5 class="product-name">Mini Crossbody</h5>
+            <div class="product-price">Rp185.000</div>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+              <span>(18)</span>
+            </div>
+            <button class="btn wb-btn-cart w-100 mt-2" onclick="addToCart('Mini Crossbody', 185000)">
+              <i class="bi bi-bag-plus me-2"></i>Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 7 -->
+      <div class="col-6 col-md-4 col-lg-3 product-item" data-name="Woven Tote" data-category="Tote Bag" data-price="219000" data-tag="">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <div class="product-img">
+              <img src="Woven Tote.png" alt="Mini Shoulder Bag" class="img-fluid">
+            </div> 
+            <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Simpan ke wishlist"><i class="bi bi-heart"></i></button>
+            <div class="product-overlay">
+              <button class="btn wb-btn-primary btn-sm" onclick="quickView('Woven Tote','219000','Tote Bag','New','Woven Tote.png','Peach')">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-cat">Tote Bag</p>
+            <h5 class="product-name">Woven Tote</h5>
+            <div class="product-price">Rp219.000</div>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span>(64)</span>
+            </div>
+            <button class="btn wb-btn-cart w-100 mt-2" onclick="addToCart('Woven Tote', 219000)">
+              <i class="bi bi-bag-plus me-2"></i>Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 8 -->
+      <div class="col-6 col-md-4 col-lg-3 product-item" data-name="Clutch Evening" data-category="Handbag" data-price="159000" data-tag="sale">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <div class="product-img">
+              <img src="Clutch Evening.png" alt="Mini Shoulder Bag" class="img-fluid">
+            </div> 
+            <span class="product-badge sale">Sale</span>
+            <button class="wishlist-btn" onclick="toggleWishlist(this)" title="Simpan ke wishlist"><i class="bi bi-heart"></i></button>
+            <div class="product-overlay">
+              <button class="btn wb-btn-primary btn-sm" onclick="quickView('Clutch Evening','159000','Handbag','Sale','Clutch Evening.png','Soft Yellow')">Quick View</button>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-cat">Handbag</p>
+            <h5 class="product-name">Clutch Evening</h5>
+            <div class="product-price">
+              <span class="price-old">Rp199.000</span>
+              Rp159.000
+            </div>
+            <div class="product-rating">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+              <span>(73)</span>
+            </div>
+            <button class="btn wb-btn-cart w-100 mt-2" onclick="addToCart('Clutch Evening', 159000)">
+              <i class="bi bi-bag-plus me-2"></i>Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="noResults" class="no-results d-none">
+      <i class="bi bi-search"></i>
+      <p>Produk tidak ditemukan. Coba kata kunci lain.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== KATEGORI ========== -->
+<section class="wb-section wb-kategori" id="kategori">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Jelajahi</span>
+        <h2 class="section-title">Kategori Pilihan</h2>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="kat-card" onclick="filterCategory('Shoulder Bag')">
+          <div class="kat-icon"><i class="bi bi-bag"></i></div>
+          <p>Shoulder Bag</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="kat-card" onclick="filterCategory('Tote Bag')">
+          <div class="kat-icon"><i class="bi bi-bag-check"></i></div>
+          <p>Tote Bag</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="kat-card" onclick="filterCategory('Sling Bag')">
+          <div class="kat-icon"><i class="bi bi-bag-dash"></i></div>
+          <p>Sling Bag</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="kat-card" onclick="filterCategory('Bucket Bag')">
+          <div class="kat-icon"><i class="bi bi-bucket"></i></div>
+          <p>Bucket Bag</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="kat-card" onclick="filterCategory('Handbag')">
+          <div class="kat-icon"><i class="bi bi-handbag"></i></div>
+          <p>Handbag</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="kat-card" onclick="filterCategory('')">
+          <div class="kat-icon"><i class="bi bi-grid"></i></div>
+          <p>Lihat Semua</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NEW IN ========== -->
+<section class="wb-section wb-newin" id="newin">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Fresh Drop</span>
+        <h2 class="section-title">New In ✨</h2>
+      </div>
+    </div>
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="newin-visual">
+          <div class="newin-img-main">
+            <i class="bi bi-bag-heart-fill"></i>
+            <span>New Season</span>
+          </div>
+          <div class="newin-img-thumb"><i class="bi bi-bag"></i></div>
+          <div class="newin-img-thumb2"><i class="bi bi-handbag"></i></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <h3 class="newin-title">Koleksi Musim Baru Telah Tiba!</h3>
+        <p class="newin-desc">Kami dengan bangga memperkenalkan lini terbaru kami — perpaduan sempurna antara desain kontemporer dan fungsionalitas modern. Setiap tas dirancang untuk wanita yang dinamis dan stylish.</p>
+        <div class="newin-list">
+          <div class="newin-item">
+            <div class="newin-thumb"><img src="Mini Crossbody.png" alt=""></div>
+            <div>
+              <strong>Mini Crossbody</strong>
+              <span>Rp185.000 — Compact & stylish untuk daily use</span>
+            </div>
+            <button class="btn wb-btn-primary btn-sm ms-auto" onclick="addToCart('Mini Crossbody', 185000, 'Mini Crossbody.png')">+ Keranjang</button>
+          </div>
+          <div class="newin-item">
+            <div class="newin-thumb alt"><img src="Mini Shoulder Bag.png" alt=""></div>
+            <div>
+              <strong>Mini Shoulder Bag</strong>
+              <span>Rp199.000 — Elegan untuk segala kesempatan</span>
+            </div>
+            <button class="btn wb-btn-primary btn-sm ms-auto" onclick="addToCart('Mini Shoulder Bag', 199000,'Mini Shoulder Bag.png')">+ Keranjang</button>
+          </div>
+        </div>
+        <a href="#shop" class="btn wb-btn-outline mt-3">Lihat Semua New In <i class="bi bi-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROMO ========== -->
+<section class="wb-section wb-promo" id="promo">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-label">Penawaran Terbatas</span>
+        <h2 class="section-title">Promo Spesial 🔥</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <!-- Promo Banner 1 -->
+      <div class="col-md-6">
+        <div class="promo-card promo-rose">
+          <div class="promo-content">
+            <span class="promo-tag">Member Baru</span>
+            <h3>Diskon 20%</h3>
+            <p>Untuk pembelian pertama kamu! Daftar sekarang dan nikmati harga spesial.</p>
+            <div class="promo-code">Kode: <strong>WIYABAG20</strong></div>
+            <button class="btn wb-btn-primary mt-3" onclick="copyCode('WIYABARU')">Salin Kode <i class="bi bi-clipboard ms-2"></i></button>
+          </div>
+          <div class="promo-deco"><i class="bi bi-bag-heart-fill"></i></div>
+        </div>
+      </div>
+      <!-- Promo Banner 2 -->
+      <div class="col-md-6">
+        <div class="promo-card promo-gold">
+          <div class="promo-content">
+            <span class="promo-tag">Flash Sale</span>
+            <h3>Beli 2 Gratis Ongkir</h3>
+            <p>Berlaku untuk semua produk. Penawaran terbatas hingga akhir bulan!</p>
+            <div class="promo-countdown" id="countdown">
+              <div class="cd-item"><span id="cd-hours">23</span><small>Jam</small></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-item"><span id="cd-mins">59</span><small>Menit</small></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-item"><span id="cd-secs">00</span><small>Detik</small></div>
+            </div>
+            <a href="#shop" class="btn wb-btn-dark mt-3">Belanja Sekarang <i class="bi bi-arrow-right ms-2"></i></a>
+          </div>
+          <div class="promo-deco"><i class="bi bi-stars"></i></div>
+        </div>
+      </div>
+      <!-- Promo Banner 3 -->
+      <div class="col-12">
+        <div class="promo-card promo-wide">
+          <div class="row align-items-center">
+            <div class="col-md-8 promo-content">
+              <span class="promo-tag">Loyalty Reward</span>
+              <h3>Poin Belanja = Hadiah Menarik!</h3>
+              <p>Kumpulkan poin setiap kali belanja dan tukarkan dengan diskon, produk gratis, atau hadiah eksklusif WiyaBag.</p>
+              <button class="btn wb-btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#loginModal">Daftar & Kumpulkan Poin</button>
+            </div>
+            <div class="col-md-4 text-center">
+              <div class="promo-deco wide"><i class="bi bi-award-fill"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TENTANG KAMI ========== -->
+<section class="wb-section wb-tentang" id="tentang">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="tentang-visual">
+          <div class="tentang-img"><i class="bi bi-heart-fill"></i></div>
+          <div class="tentang-stat">
+            <div class="stat-item">
+              <strong>5.000+</strong><span>Pelanggan Puas</span>
+            </div>
+            <div class="stat-item">
+              <strong>100+</strong><span>Produk Koleksi</span>
+            </div>
+            <div class="stat-item">
+              <strong>4.9⭐</strong><span>Rating Toko</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <span class="section-label">Cerita Kami</span>
+        <h2 class="section-title">Tentang WiyaBag</h2>
+        <p class="tentang-desc">WiyaBag hadir untuk melengkapi gaya kamu dengan koleksi tas wanita kekinian dan berkualitas. Kami percaya bahwa setiap wanita berhak tampil percaya diri setiap hari tanpa harus menguras kantong.</p>
+        <p class="tentang-desc">Berdiri sejak 2020, WiyaBag telah melayani ribuan pelanggan setia di seluruh Indonesia dengan produk berkualitas, pelayanan ramah, dan harga yang terjangkau.</p>
+        <div class="tentang-values">
+          <div class="value-item">
+            <i class="bi bi-gem"></i>
+            <span>Kualitas Premium</span>
+          </div>
+          <div class="value-item">
+            <i class="bi bi-heart"></i>
+            <span>Desain Kekinian</span>
+          </div>
+          <div class="value-item">
+            <i class="bi bi-shield-check"></i>
+            <span>100% Terpercaya</span>
+          </div>
+          <div class="value-item">
+            <i class="bi bi-people"></i>
+            <span>5K+ Pelanggan</span>
+          </div>
+        </div>
+        <a href="#shop" class="btn wb-btn-primary mt-4">Mulai Belanja <i class="bi bi-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIAL ========== -->
+<section class="wb-section wb-testi">
+  <div class="container">
+    <div class="section-header text-center justify-content-center">
+      <div>
+        <span class="section-label">Yang Mereka Katakan</span>
+        <h2 class="section-title">Testimoni Pelanggan 💬</h2>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p>"WiyaBag selalu jadi andalanku! Kualitasnya bagus banget, harganya juga ramah di kantong. Sudah beli lebih dari 5 tas di sini!"</p>
+          <div class="testi-user">
+            <div class="testi-avatar">A</div>
+            <div>
+              <strong>Anisa R.</strong>
+              <span>Jakarta</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testi-card featured">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p>"Chain Sling Bag-nya cantik banget! Banyak yang nanya beli dimana hehe. Pengiriman juga cepat, packagingnya rapi. Puas banget!"</p>
+          <div class="testi-user">
+            <div class="testi-avatar">D</div>
+            <div>
+              <strong>Dinda M.</strong>
+              <span>Surabaya</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+          <p>"CS-nya responsif banget, balas chat super cepat. Produknya persis foto, warnanya cantik. Pasti bakal repeat order!"</p>
+          <div class="testi-user">
+            <div class="testi-avatar">S</div>
+            <div>
+              <strong>Sarah K.</strong>
+              <span>Medan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="wb-section wb-faq">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <span class="section-label">Ada Pertanyaan?</span>
+        <h2 class="section-title">FAQ</h2>
+        <p class="faq-sub">Kami siap membantu kamu! Temukan jawaban dari pertanyaan yang paling sering ditanyakan, atau hubungi CS kami langsung.</p>
+        <button class="btn wb-btn-primary mt-3" onclick="openChat()">
+          <i class="bi bi-chat-dots me-2"></i>Chat dengan CS
+        </button>
+
+        <!-- Tooltip -->
+        <div class="wb-tooltip mt-4">
+          <i class="bi bi-info-circle-fill"></i>
+          <div>
+            <strong>TIP</strong>
+            <p>Kamu bisa cek status pesanan di halaman "Akun Saya &gt; Pesanan Saya" ya!</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="accordion wb-accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                Bagaimana cara melakukan pemesanan?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Pilih produk yang kamu suka, klik "Tambah ke Keranjang", lalu lanjutkan ke proses checkout. Isi data pengiriman dan pilih metode pembayaran yang tersedia.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                Berapa lama proses pengiriman?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Estimasi pengiriman 2-5 hari kerja untuk Pulau Jawa, dan 4-7 hari kerja untuk luar Jawa. Kami bekerja sama dengan JNE, J&T, dan SiCepat.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                Apakah bisa retur jika barang tidak sesuai?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Ya, kami menyediakan kebijakan retur 14 hari sejak barang diterima. Produk harus dalam kondisi semula dengan tag masih terpasang. Hubungi CS kami untuk proses retur.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                Metode pembayaran apa saja yang tersedia?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Kami menerima Transfer Bank, COD (bayar di tempat), GoPay, OVO, DANA, ShopeePay, dan kartu kredit/debit. Semua transaksi aman dan terenkripsi.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                Apakah produk WiyaBag original?
+              </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                100% produk kami original dan berkualitas. Setiap produk melalui quality control ketat sebelum dikirim. Kami memberikan garansi keaslian produk untuk setiap pembelian.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="wb-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-3">
+        <div class="footer-brand">
+          <div class="brand-logo">
+            <span class="brand-icon"><i class="bi bi-bag-heart"></i></span>
+            <div class="brand-text">
+              <span class="brand-name">WiyaBag</span>
+              <span class="brand-tagline">Tas Wanita Kekinian</span>
+            </div>
+          </div>
+        </div>
+        <p class="footer-about">WiyaBag hadir untuk melengkapi gaya kamu dengan koleksi tas wanita kekinian dan berkualitas.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-btn" title="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="#" class="social-btn" title="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-btn" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Informasi</h6>
+        <ul class="footer-links">
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#">Cara Belanja</a></li>
+          <li><a href="#">Pembayaran</a></li>
+          <li><a href="#">Pengiriman</a></li>
+          <li><a href="#">Kebijakan Retur</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Bantuan</h6>
+        <ul class="footer-links">
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#" onclick="openChat()">Help Center</a></li>
+          <li><a href="#" onclick="openChat()">Kontak Kami</a></li>
+          <li><a href="#">Track Pesanan</a></li>
+          <li><a href="#">Syarat & Ketentuan</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading">Newsletter</h6>
+        <p class="footer-nl-desc">Dapatkan info promo terbaru dan koleksi eksklusif langsung di emailmu!</p>
+        <div class="footer-nl">
+          <input type="email" id="nlEmail" placeholder="Email kamu..." />
+          <button onclick="subscribeNewsletter()">Subscribe</button>
+        </div>
+        <div id="nlSuccess" class="nl-success d-none">
+          <i class="bi bi-check-circle-fill me-2"></i>Terima kasih sudah subscribe!
+        </div>
+        <p class="footer-payment-label mt-3">Metode Pembayaran</p>
+        <div class="footer-payments">
+          <span>BCA</span><span>Mandiri</span><span>GoPay</span><span>OVO</span><span>COD</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 WiyaBag. All rights reserved. Made with <i class="bi bi-heart-fill"></i> for you.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== CART SIDEBAR ========== -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h5><i class="bi bi-bag me-2"></i>Keranjang Belanja</h5>
+    <button onclick="toggleCart()"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="cart-body" id="cartItems">
+    <div class="cart-empty">
+      <i class="bi bi-bag-x"></i>
+      <p>Keranjang kamu masih kosong</p>
+      <a href="#shop" class="btn wb-btn-primary btn-sm" onclick="toggleCart()">Mulai Belanja</a>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total:</span>
+      <strong id="cartTotal">Rp0</strong>
+    </div>
+    <button class="btn wb-btn-primary w-100 mb-2" onclick="checkout()">Checkout <i class="bi bi-arrow-right ms-2"></i></button>
+    <button class="btn wb-btn-outline w-100" onclick="toggleCart()">Lanjut Belanja</button>
+  </div>
+</div>
+
+<!-- ========== QUICK VIEW MODAL ========== -->
+<div class="modal fade" id="quickViewModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content wb-modal">
+      <div class="modal-header">
+        <h5 class="modal-title" id="qvTitle">Detail Produk</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <div class="qv-img">
+              <img id="qvImg" src="" alt="Product Image" class="img-fluid rounded">
+            </div>
+          </div>
+          <div class="col-md-7">
+            <span class="product-cat" id="qvCat"></span>
+            <h4 id="qvName" class="mt-1"></h4>
+            <div class="product-rating mb-2">⭐⭐⭐⭐⭐ <span>(Verified Purchase)</span></div>
+            <div class="product-price fs-4 mb-3" id="qvPrice"></div>
+            <p class="text-muted mb-3">Tas berkualitas tinggi dengan desain yang elegan dan fungsional. Cocok untuk berbagai kesempatan mulai dari aktivitas sehari-hari hingga acara formal.</p>
+            <div class="qv-colors mb-3">
+              <strong>Warna:</strong> <span id="qvColor" class="text-muted ms-1"></span>
+            </div>
+            </div>
+            <button class="btn wb-btn-primary w-100" id="qvAddBtn">
+              <i class="bi bi-bag-plus me-2"></i>Tambah ke Keranjang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== LOGIN MODAL ========== -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content wb-modal">
+      <div class="modal-header">
+        <h5 class="modal-title">Masuk ke Akun</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="login-tabs">
+          <button class="login-tab active" onclick="switchTab('login', this)">Masuk</button>
+          <button class="login-tab" onclick="switchTab('register', this)">Daftar</button>
+        </div>
+        <!-- Login Form -->
+        <div id="loginForm" class="auth-form">
+          <div class="mb-3 mt-4">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control wb-input" placeholder="email@kamu.com" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control wb-input" placeholder="••••••••" />
+          </div>
+          <div class="d-flex justify-content-between mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="rememberMe" />
+              <label class="form-check-label" for="rememberMe">Ingat saya</label>
+            </div>
+            <a href="#" class="text-muted small">Lupa password?</a>
+          </div>
+          <button class="btn wb-btn-primary w-100" onclick="handleLogin()">Masuk</button>
+        </div>
+        <!-- Register Form -->
+        <div id="registerForm" class="auth-form d-none">
+          <div class="mb-3 mt-4">
+            <label class="form-label">Nama Lengkap</label>
+            <input type="text" class="form-control wb-input" placeholder="Nama kamu" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control wb-input" placeholder="email@kamu.com" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control wb-input" placeholder="Min. 8 karakter" />
+          </div>
+          <button class="btn wb-btn-primary w-100" onclick="handleRegister()">Daftar Sekarang</button>
+          <p class="text-center text-muted small mt-3">Dengan mendaftar, kamu otomatis dapat <strong>diskon 20%</strong> untuk pembelian pertama!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CHECKOUT MODAL ========== -->
+<div class="modal fade" id="checkoutModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content wb-modal">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-bag-check me-2"></i>Checkout</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="mb-3">
+          <label class="form-label">Nama Penerima</label>
+          <input type="text" class="form-control wb-input" placeholder="Nama lengkap" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Nomor WhatsApp</label>
+          <input type="tel" class="form-control wb-input" placeholder="08xxxxxxxxxx" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Alamat Pengiriman</label>
+          <textarea class="form-control wb-input" rows="3" placeholder="Alamat lengkap + kode pos"></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Metode Pembayaran</label>
+          <select class="form-select wb-input">
+            <option>Transfer BCA</option>
+            <option>Transfer Mandiri</option>
+            <option>GoPay</option>
+            <option>OVO</option>
+            <option>COD</option>
+          </select>
+        </div>
+        <div class="checkout-summary" id="checkoutSummary"></div>
+        <button class="btn wb-btn-primary w-100 mt-3" onclick="confirmOrder()">
+          <i class="bi bi-check-circle me-2"></i>Konfirmasi Pesanan
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== LIVE CHAT WIDGET ========== -->
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-box" id="chatBox">
+    <div class="chat-box-header">
+      <div class="chat-agent">
+        <div class="agent-avatar"><i class="bi bi-person-circle"></i></div>
+        <div>
+          <strong>WiyaBag CS</strong>
+          <span class="online-dot"></span><small>Online</small>
+        </div>
+      </div>
+      <button onclick="closeChat()"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="chat-box-body" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">Hai! 👋 Butuh bantuan? Chat kami di sini ya!</div>
+        <small>WiyaBag CS</small>
+      </div>
+      <div class="chat-msg bot">
+        <div class="msg-bubble">
+          Pilih topik yang ingin kamu tanyakan:
+          <div class="chat-options mt-2">
+            <button onclick="sendChatOption('Status Pesanan')">📦 Status Pesanan</button>
+            <button onclick="sendChatOption('Info Produk')">👜 Info Produk</button>
+            <button onclick="sendChatOption('Promo & Diskon')">🎁 Promo & Diskon</button>
+            <button onclick="sendChatOption('Retur & Refund')">🔄 Retur</button>
+          </div>
+        </div>
+        <small>WiyaBag CS</small>
+      </div>
+    </div>
+    <div class="chat-box-footer">
+      <input type="text" id="chatInput" placeholder="Ketik pesan..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button onclick="sendChat()"><i class="bi bi-send-fill"></i></button>
+    </div>
+  </div>
+  <button class="chat-toggle" id="chatToggle" onclick="openChat()">
+    <i class="bi bi-chat-dots-fill"></i>
+    <span class="chat-notif">1</span>
+  </button>
+</div>
+
+<!-- ========== TOAST NOTIFICATION ========== -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="wbToast" class="toast wb-toast align-items-center border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMsg"></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== BACK TO TOP ========== -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Kembali ke atas">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ===== CART STATE =====
+let cart = [];
+
+function addToCart(name, price, img) {
+if (!img) {
+    // 1. Ambil tombol yang sedang diklik
+    const clickedBtn = event.target.closest('button');
+    
+    if (clickedBtn) {
+      // 2. Cek apakah tombol diklik di dalam daftar produk utama (.product-card)
+      const productCard = clickedBtn.closest('.product-card');
+      if (productCard) {
+        const productImgElement = productCard.querySelector('.product-img img');
+        if (productImgElement) img = productImgElement.getAttribute('src');
+      } 
+      
+      // 3. Cek apakah tombol diklik di bagian NEW IN (.newin-card atau sekitarnya)
+      // Kita cari container terdekat yang membungkus gambar New In kamu
+      else {
+        const newInContainer = clickedBtn.closest('.col-md-6, .newin-product-col, .newin-card');
+        if (newInContainer) {
+          // Mencari tag img di dalam .newin-img-thumb atau .newin-img-thumb2
+          const newInImg = newInContainer.querySelector('.newin-img-thumb img, .newin-img-thumb2 img, img');
+          if (newInImg) img = newInImg.getAttribute('src');
+        }
+      }
+    }
+  }
+
+  const existing = cart.find(i => i.name === name);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ name, price, img, qty: 1 });
+  }
+  updateCartUI();
+  showToast(`✅ "${name}" ditambahkan ke keranjang!`);
+  // Animate badge
+  const badge = document.getElementById('cartCount');
+  badge.classList.add('bounce');
+  setTimeout(() => badge.classList.remove('bounce'), 300);
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCartUI();
+}
+
+function updateQty(index, delta) {
+  cart[index].qty += delta;
+  if (cart[index].qty < 1) cart.splice(index, 1);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const cartItems = document.getElementById('cartItems');
+  const cartFooter = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = `<div class="cart-empty"><i class="bi bi-bag-x"></i><p>Keranjang kamu masih kosong</p><a href="#shop" class="btn wb-btn-primary btn-sm" onclick="toggleCart()">Mulai Belanja</a></div>`;
+    cartFooter.style.display = 'none';
+  } else {
+    cartItems.innerHTML = cart.map((item, i) => `
+      <div class="cart-item">
+        <div class="ci-img">
+          <img src="${item.img}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover;" class="rounded">
+        </div>
+        <div class="ci-info">
+          <strong>${item.name}</strong>
+          <span>${formatRp(item.price)}</span>
+          <div class="ci-qty">
+            <button onclick="updateQty(${i}, -1)">−</button>
+            <span>${item.qty}</span>
+            <button onclick="updateQty(${i}, 1)">+</button>
+          </div>
+        </div>
+        <button class="ci-remove" onclick="removeFromCart(${i})"><i class="bi bi-trash3"></i></button>
+      </div>
+    `).join('');
+    cartFooter.style.display = 'block';
+    document.getElementById('cartTotal').textContent = formatRp(total);
+  }
+}
+
+function toggleCart() {
+  const sidebar = document.getElementById('cartSidebar');
+  const overlay = document.getElementById('cartOverlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+  document.body.classList.toggle('no-scroll');
+}
+
+function checkout() {
+  if (cart.length === 0) return;
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const summary = document.getElementById('checkoutSummary');
+  summary.innerHTML = `
+    <div class="checkout-items">
+      ${cart.map(i => `<div class="co-item"><span>${i.name} x${i.qty}</span><span>${formatRp(i.price * i.qty)}</span></div>`).join('')}
+      <div class="co-item total"><span><strong>Total</strong></span><span><strong>${formatRp(total)}</strong></span></div>
+    </div>`;
+  toggleCart();
+  const modal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+  modal.show();
+}
+
+function confirmOrder() {
+  cart = [];
+  updateCartUI();
+  bootstrap.Modal.getInstance(document.getElementById('checkoutModal')).hide();
+  showToast('🎉 Pesanan berhasil dikonfirmasi! Kami akan menghubungi kamu segera.');
+}
+
+// ===== SEARCH =====
+function toggleSearch() {
+  const bar = document.getElementById('searchBar');
+  bar.classList.toggle('open');
+  if (bar.classList.contains('open')) {
+    setTimeout(() => document.getElementById('searchInput').focus(), 100);
+  }
+}
+
+function searchProducts(query) {
+  const items = document.querySelectorAll('.product-item');
+  const info = document.getElementById('searchInfo');
+  const noRes = document.getElementById('noResults');
+  let found = 0;
+  query = query.toLowerCase().trim();
+
+  if (!query) {
+    items.forEach(i => i.classList.remove('d-none'));
+    info.classList.add('d-none');
+    noRes.classList.add('d-none');
+    return;
+  }
+
+  items.forEach(item => {
+    const name = item.dataset.name.toLowerCase();
+    const cat = item.dataset.category.toLowerCase();
+    if (name.includes(query) || cat.includes(query)) {
+      item.classList.remove('d-none');
+      found++;
+    } else {
+      item.classList.add('d-none');
+    }
+  });
+
+  info.classList.remove('d-none');
+  document.getElementById('searchInfoText').textContent = `Ditemukan ${found} produk untuk "${query}"`;
+  noRes.classList.toggle('d-none', found > 0);
+
+  // Scroll to shop section
+  document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  searchProducts('');
+  document.getElementById('searchInfo').classList.add('d-none');
+}
+
+// ===== FILTER CATEGORY =====
+function filterCategory(cat) {
+  const items = document.querySelectorAll('.product-item');
+  items.forEach(item => {
+    if (!cat || item.dataset.category === cat) {
+      item.classList.remove('d-none');
+    } else {
+      item.classList.add('d-none');
+    }
+  });
+  document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+  if (cat) showToast(`📦 Menampilkan kategori: ${cat}`);
+}
+
+// ===== WISHLIST =====
+function toggleWishlist(btn) {
+  btn.classList.toggle('active');
+  const icon = btn.querySelector('i');
+  icon.classList.toggle('bi-heart');
+  icon.classList.toggle('bi-heart-fill');
+  showToast(btn.classList.contains('active') ? '❤️ Ditambahkan ke Wishlist!' : '🤍 Dihapus dari Wishlist');
+}
+
+// ===== QUICK VIEW =====
+function quickView(name, price, cat, badge, img, color) {
+  document.getElementById('qvTitle').textContent = name;
+  document.getElementById('qvName').textContent = name;
+  document.getElementById('qvPrice').textContent = formatRp(parseInt(price));
+  document.getElementById('qvCat').textContent = cat;
+  if (color) {
+    document.getElementById('qvColor').textContent = color;
+  } else {
+    document.getElementById('qvColor').textContent = "-";
+  }
+
+  if (img) {
+    document.getElementById('qvImg').src = img;
+    document.getElementById('qvImg').alt = name;
+  }
+  document.getElementById('qvAddBtn').onclick = () => {
+    addToCart(name, parseInt(price), img);
+    bootstrap.Modal.getInstance(document.getElementById('quickViewModal')).hide();
+  };
+  new bootstrap.Modal(document.getElementById('quickViewModal')).show();
+}
+
+// ===== HERO SLIDER =====
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dot');
+let sliderInterval = setInterval(nextSlide, 5000);
+
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+
+function nextSlide() {
+  goToSlide((currentSlide + 1) % slides.length);
+}
+
+function prevSlide() {
+  goToSlide((currentSlide - 1 + slides.length) % slides.length);
+}
+
+// ===== CHAT =====
+function openChat() {
+  document.getElementById('chatBox').classList.add('open');
+  document.getElementById('chatToggle').style.display = 'none';
+}
+
+function closeChat() {
+  document.getElementById('chatBox').classList.remove('open');
+  document.getElementById('chatToggle').style.display = 'flex';
+}
+
+function sendChatOption(topic) {
+  addChatMsg(topic, 'user');
+  setTimeout(() => {
+    const responses = {
+      'Status Pesanan': 'Untuk cek status pesanan, silakan masuk ke menu "Akun Saya > Pesanan Saya" ya! 📦',
+      'Info Produk': 'Produk kami semua 100% original dengan kualitas premium. Ada yang ingin ditanyakan tentang produk tertentu? 👜',
+      'Promo & Diskon': 'Saat ini ada promo diskon 20% untuk member baru dengan kode WIYABARU! 🎁',
+      'Retur & Refund': 'Kami menerima retur dalam 14 hari sejak barang diterima. Produk harus dalam kondisi semula ya! 🔄'
+    };
+    addChatMsg(responses[topic] || 'Terima kasih! Tim kami akan segera membantu kamu.', 'bot');
+  }, 800);
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  addChatMsg(msg, 'user');
+  input.value = '';
+  setTimeout(() => {
+    addChatMsg('Terima kasih pesannya! Tim CS kami sedang memproses pertanyaanmu. Biasanya kami merespons dalam 5-10 menit. 😊', 'bot');
+  }, 1000);
+}
+
+function addChatMsg(text, type) {
+  const msgs = document.getElementById('chatMessages');
+  msgs.innerHTML += `
+    <div class="chat-msg ${type}">
+      <div class="msg-bubble">${text}</div>
+      <small>${type === 'bot' ? 'WiyaBag CS' : 'Kamu'}</small>
+    </div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// ===== NEWSLETTER =====
+function subscribeNewsletter() {
+  const email = document.getElementById('nlEmail').value;
+  if (!email || !email.includes('@')) {
+    showToast('⚠️ Masukkan email yang valid ya!');
+    return;
+  }
+  document.getElementById('nlSuccess').classList.remove('d-none');
+  document.getElementById('nlEmail').value = '';
+  showToast('🎉 Berhasil subscribe newsletter!');
+}
+
+// ===== PROMO CODE =====
+function copyCode(code) {
+  navigator.clipboard.writeText(code).then(() => {
+    showToast(`✅ Kode "${code}" berhasil disalin!`);
+  }).catch(() => {
+    showToast(`Kode promo: ${code}`);
+  });
+}
+
+// ===== AUTH =====
+function switchTab(tab, btn) {
+  document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('loginForm').classList.toggle('d-none', tab !== 'login');
+  document.getElementById('registerForm').classList.toggle('d-none', tab !== 'register');
+}
+
+function handleLogin() {
+  bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+  showToast('✅ Berhasil masuk! Selamat belanja di WiyaBag 🛍️');
+}
+
+function handleRegister() {
+  bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+  showToast('🎉 Akun berhasil dibuat! Nikmati diskon 20% untuk pembelian pertamamu!');
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  document.getElementById('toastMsg').textContent = msg;
+  const t = new bootstrap.Toast(document.getElementById('wbToast'), { delay: 3000 });
+  t.show();
+}
+
+// ===== COUNTDOWN =====
+function startCountdown() {
+  let end = new Date();
+  end.setHours(end.getHours() + 23, end.getMinutes() + 59, end.getSeconds());
+
+  setInterval(() => {
+    const now = new Date();
+    const diff = end - now;
+    if (diff <= 0) return;
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+  }, 1000);
+}
+startCountdown();
+
+// ===== BACK TO TOP =====
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('backToTop');
+  btn.classList.toggle('show', window.scrollY > 400);
+});
+
+// ===== UTILS =====
+function formatRp(n) {
+  return 'Rp' + n.toLocaleString('id-ID');
+}
+
+// ===== ACTIVE NAV on SCROLL =====
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.wb-navbar .nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
